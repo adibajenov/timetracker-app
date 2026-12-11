@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sub-project – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb">
+                <a href="project-detail.html">&larr; Acme Website</a>
+            </p>
+            <div class="page-head">
+                <h1>Phase 1</h1>
+                <span class="badge badge-open">Active</span>
+            </div>
+            <section class="card">
+                <form action="sub-project-detail.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="Phase 1"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label class="switch"
+                            ><input
+                                type="checkbox"
+                                name="active"
+                                checked
+                            /><span class="track"></span>Active</label
+                        >
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-auto" type="submit">Save</button>
+                    </div>
+                </form>
+                <p class="hint">
+                    A sub-project has only a name and an Active switch. It has
+                    no managers or people of its own (everyone on Acme Website
+                    can use it) and it uses the parent project's enabled
+                    activities.
+                </p>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: opened from the Sub-projects list on Project
+                detail or from the Projects list. Delete is done from the
+                parent's Sub-projects list.
+            </div>
+        </main>
+    </body>
+</html>

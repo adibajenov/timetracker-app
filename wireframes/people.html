@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>People – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html" class="active">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <nav class="subtabs">
+                <a href="people.html" class="active">People</a
+                ><a href="month-approval.html">Month approval</a>
+            </nav>
+            <div class="page-head">
+                <h1>People</h1>
+                <a class="btn btn-auto" href="person-add.html">Add person</a>
+            </div>
+
+            <form class="filters" action="people.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search by name or email"
+                    aria-label="Search"
+                />
+                <details
+                    class="user-menu"
+                    style="display: inline-block; position: relative"
+                >
+                    <summary class="btn btn-secondary btn-auto">
+                        Acme Website, Globex Mobile App &#9662;
+                    </summary>
+                    <div
+                        class="dropdown"
+                        style="
+                            min-width: 220px;
+                            padding: 8px;
+                            position: absolute;
+                            z-index: 2;
+                        "
+                    >
+                        <label class="checkbox"
+                            ><input type="checkbox" checked /> Acme
+                            Website</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" checked /> Globex Mobile
+                            App</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" /> Initech Migration</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" /> Internal</label
+                        >
+                    </div>
+                </details>
+                <details
+                    class="user-menu"
+                    style="display: inline-block; position: relative"
+                >
+                    <summary class="btn btn-secondary btn-auto">
+                        All roles &#9662;
+                    </summary>
+                    <div
+                        class="dropdown"
+                        style="
+                            min-width: 200px;
+                            padding: 8px;
+                            position: absolute;
+                            z-index: 2;
+                        "
+                    >
+                        <label class="checkbox"
+                            ><input type="checkbox" /> Owner</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" /> Admin</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" /> User</label
+                        ><br />
+                        <label class="checkbox"
+                            ><input type="checkbox" /> Manages a project</label
+                        >
+                    </div>
+                </details>
+                <label class="checkbox"
+                    ><input type="checkbox" name="grouped" /> Group by
+                    project</label
+                >
+                <button class="btn btn-secondary btn-auto" type="submit">
+                    Filter
+                </button>
+            </form>
+
+            <p class="muted" style="font-size: 12px">
+                <span class="badge badge-manager"
+                    >Project &middot; Manager</span
+                >
+                manages the project &nbsp;&nbsp;
+                <span class="badge">Project</span> works on the project
+            </p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Projects</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <a href="person-detail.html" class="who"
+                                ><span class="avatar avatar-sm">JD</span>Jane
+                                Doe</a
+                            >
+                        </td>
+                        <td>jane.doe@example.com</td>
+                        <td>Admin</td>
+                        <td>
+                            <span class="badge badge-manager"
+                                >Acme Website &middot; Manager</span
+                            >
+                            <span class="badge">Globex Mobile App</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="person-detail.html" class="who"
+                                ><span class="avatar avatar-sm">JS</span>John
+                                Smith</a
+                            >
+                        </td>
+                        <td>john.smith@example.com</td>
+                        <td>User</td>
+                        <td><span class="badge">Acme Website</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="person-detail.html" class="who"
+                                ><span class="avatar avatar-sm">MG</span>Maria
+                                Garcia</a
+                            >
+                        </td>
+                        <td>maria.garcia@example.com</td>
+                        <td>User</td>
+                        <td>
+                            <span class="badge">Acme Website</span>
+                            <span class="badge">Globex Mobile App</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="person-detail.html" class="who"
+                                ><span class="avatar avatar-sm">PN</span>Peter
+                                Novak</a
+                            >
+                        </td>
+                        <td>peter.novak@example.com</td>
+                        <td>User</td>
+                        <td>
+                            <span class="badge badge-manager"
+                                >Globex Mobile App &middot; Manager</span
+                            >
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- Group by project ticked: the people are shown under each project (Acme Website, Globex Mobile App, Internal), a person on several projects under each of them, with a Manager badge where they manage the project. -->
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: by default everyone the person may see is in
+                one list sorted by name, with their projects (Internal is not
+                listed). The Project and Role filters each expand into a list of
+                checkboxes so several can be chosen (nothing chosen means all);
+                ticking Group by project shows the people under each project
+                instead, a person on several projects appearing under each of
+                them with a Manager badge where they manage it, and everyone
+                under Internal. Role is User, Admin or Owner; the Manager badge
+                shows where the person manages that project, so an Admin who
+                also manages a project (Jane Doe on Acme Website) shows both,
+                and a User can be a Manager on one project (Peter Novak on
+                Globex). Owner and Admins see everyone; Managers see people on
+                projects they manage; Users do not see the People menu. The Add
+                person button is shown only to the Owner and Admins. Clicking a
+                name opens Person detail.
+            </div>
+        </main>
+    </body>
+</html>

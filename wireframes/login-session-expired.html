@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Log in (session expired) – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <main class="auth-page">
+            <div class="brand">Omni <span>Time Tracker</span></div>
+
+            <div class="card">
+                <h1>Log in</h1>
+                <p class="subtitle">Sign in to track your time.</p>
+
+                <!-- Shown after a failed attempt (generic message, never says which part was wrong) -->
+                <div class="alert alert-error" role="alert">
+                    Your session expired, please sign in again.
+                </div>
+
+                <form action="dashboard.html" method="post">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            autofocus
+                            autocomplete="username"
+                        />
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            autocomplete="current-password"
+                        />
+                    </div>
+
+                    <div class="row-between">
+                        <label class="checkbox"
+                            ><input type="checkbox" name="remember" /> Remember
+                            me</label
+                        >
+                        <a href="forgot-password.html">Forgot password?</a>
+                    </div>
+
+                    <button class="btn" type="submit">Log in</button>
+                </form>
+            </div>
+
+            <p class="footnote">
+                No account? Ask the Owner or an Admin to add you.
+            </p>
+
+            <div class="note">
+                Wireframe notes: the Login page shown with the message "Your
+                session expired, please sign in again". Any page that needs a
+                signed-in person sends visitors who are not signed in to Login,
+                and expired sessions get this message. Opening the site's root
+                address sends a signed-in person to the Timesheet and a
+                signed-out visitor to Login; there is no dashboard in v1.
+            </div>
+        </main>
+    </body>
+</html>

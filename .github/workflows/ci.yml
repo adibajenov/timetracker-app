@@ -1,0 +1,82 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [demo]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: mbstring, pdo_sqlite, bcmath
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Lint and PHP tests
+        run: composer test
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Frontend checks
+        run: |
+          npm run check
+          npm run types:check
+
+  # Check only: proves the Docker image still builds. Nothing is pushed and
+  # nothing deploys from it. The droplet deploys with deploy.sh (see below).
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build prod image (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: prod
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/demo' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency: demo-deploy
+    environment: demo
+
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: bash /var/www/timetracker/deploy.sh

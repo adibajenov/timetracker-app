@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dashboard – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <div class="page-head">
+                <div>
+                    <h1>Hello, Jane</h1>
+                    <span class="muted">Friday 16 October 2026</span>
+                </div>
+                <a class="btn btn-auto" href="timesheet.html">Add time</a>
+            </div>
+
+            <section class="card entry-form">
+                <h2>Quick add</h2>
+                <!-- Admins only, when viewing someone else:  <div class="banner banner-info">Entering time for John Smith</div> -->
+                <form action="dashboard.html" method="post">
+                    <div class="entry-grid">
+                        <div class="field">
+                            <label for="date">Date</label>
+                            <input
+                                id="date"
+                                name="date"
+                                type="date"
+                                value="2026-10-16"
+                                min="2026-09-01"
+                                max="2026-12-31"
+                                required
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="project">Project</label>
+                            <select id="project" name="project" required>
+                                <option>Acme Website</option>
+                                <option>Globex Mobile App</option>
+                                <option>Internal</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="subproject"
+                                >Sub-project
+                                <span class="muted">(optional)</span></label
+                            >
+                            <select id="subproject" name="subproject">
+                                <option value="">None</option>
+                                <option>Phase 1</option>
+                                <option>Maintenance</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="activity">Activity</label>
+                            <select id="activity" name="activity" required>
+                                <option>Development</option>
+                                <option>Design</option>
+                                <option>Testing (QA)</option>
+                                <option>Legal Holiday</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="hours">Time</label>
+                            <div class="time-inputs">
+                                <input
+                                    id="hours"
+                                    name="hours"
+                                    type="number"
+                                    min="0"
+                                    step="1"
+                                    placeholder="Hours"
+                                    aria-label="Hours"
+                                />
+                                <span>h</span>
+                                <input
+                                    name="minutes"
+                                    type="number"
+                                    min="0"
+                                    max="59"
+                                    step="1"
+                                    placeholder="Min"
+                                    aria-label="Minutes"
+                                />
+                                <span>min</span>
+                            </div>
+                        </div>
+                        <div class="field span-2">
+                            <label for="notes"
+                                >Notes
+                                <span class="muted">(optional)</span></label
+                            >
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                rows="1"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <div class="entry-actions">
+                        <button class="btn btn-auto" type="submit">
+                            Add entry
+                        </button>
+                        <!-- When editing an entry: Save, Cancel and Delete (with confirmation) replace Add entry -->
+                        <span class="billable-label">Billable</span>
+                    </div>
+                </form>
+            </section>
+
+            <div class="toolbar">
+                <button
+                    class="btn btn-secondary btn-auto btn-sm"
+                    type="button"
+                    aria-label="Previous day"
+                >
+                    &larr;
+                </button>
+                <h2 class="section-title" style="margin: 0">
+                    Friday 16 October 2026
+                    <span class="badge badge-open">Today</span>
+                </h2>
+                <button
+                    class="btn btn-secondary btn-auto btn-sm"
+                    type="button"
+                    aria-label="Next day"
+                >
+                    &rarr;
+                </button>
+                <span class="spacer"></span>
+                <span class="month-total">Day total: 9h 45m</span>
+            </div>
+            <div class="banner banner-warn" role="alert">
+                Today's total is above 9 hours. You can still save.
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Activity</th>
+                        <th>Notes</th>
+                        <th class="num">Time</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            Acme Website<br /><span class="muted">Phase 1</span>
+                        </td>
+                        <td>Development</td>
+                        <td>Reviewed checkout changes</td>
+                        <td class="num">4h 30m</td>
+                        <td class="num">
+                            <button class="link-btn" type="button">Edit</button>
+                            &middot;
+                            <button class="link-btn danger" type="button">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Globex Mobile App</td>
+                        <td>Design</td>
+                        <td>Login screen mockups</td>
+                        <td class="num">3h 00m</td>
+                        <td class="num">
+                            <button class="link-btn" type="button">Edit</button>
+                            &middot;
+                            <button class="link-btn danger" type="button">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Internal</td>
+                        <td>Communications</td>
+                        <td>Team meeting</td>
+                        <td class="num">2h 15m</td>
+                        <td class="num">
+                            <button class="link-btn" type="button">Edit</button>
+                            &middot;
+                            <button class="link-btn danger" type="button">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Day total</td>
+                        <td class="num">9h 45m</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="summary" style="margin-top: 24px">
+                <div class="stat">
+                    <div class="label">Today</div>
+                    <div class="value">9h 45m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">This week</div>
+                    <div class="value">33h 15m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">October 2026</div>
+                    <div class="value">88h 15m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Billable</div>
+                    <div class="value">84%</div>
+                    <div class="pct">of October 2026</div>
+                </div>
+            </div>
+
+            <div
+                style="
+                    display: grid;
+                    grid-template-columns: 3fr 2fr;
+                    gap: 20px;
+                    align-items: start;
+                "
+            >
+                <div>
+                    <h2 class="section-title">Recent entries</h2>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td class="muted">Fri 16 Oct</td>
+                                <td>
+                                    Reviewed checkout changes<br /><span
+                                        class="muted"
+                                        >Acme Website &rsaquo; Phase 1 &middot;
+                                        Development</span
+                                    >
+                                </td>
+                                <td class="num">4h 30m</td>
+                            </tr>
+                            <tr>
+                                <td class="muted">Fri 16 Oct</td>
+                                <td>
+                                    Login screen mockups<br /><span
+                                        class="muted"
+                                        >Globex Mobile App &middot; Design</span
+                                    >
+                                </td>
+                                <td class="num">3h 00m</td>
+                            </tr>
+                            <tr>
+                                <td class="muted">Thu 15 Oct</td>
+                                <td>
+                                    Sprint planning<br /><span class="muted"
+                                        >Acme Website &middot;
+                                        Communications</span
+                                    >
+                                </td>
+                                <td class="num">8h 00m</td>
+                            </tr>
+                            <tr>
+                                <td class="muted">Wed 14 Oct</td>
+                                <td>
+                                    API work<br /><span class="muted"
+                                        >Acme Website &middot; Development</span
+                                    >
+                                </td>
+                                <td class="num">8h 00m</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="hint">
+                        <a href="timesheet.html">Open timesheet</a>. Each entry
+                        opens the Timesheet on its day; entries logged ahead of
+                        today are not listed.
+                    </p>
+                </div>
+                <div>
+                    <h2 class="section-title">Needs attention</h2>
+                    <div class="banner banner-warn" role="alert">
+                        3 weekdays without time in the last two weeks.
+                        <a href="timesheet.html">Fill in the latest</a>
+                    </div>
+                    <!-- Owner, Admins and Managers only: -->
+                    <div class="banner banner-info">
+                        2 people are waiting for September 2026 to be approved.
+                        <a href="month-approval.html">Month approval</a>
+                    </div>
+                    <!-- When nothing needs attention: "You are all caught up." -->
+                    <p>
+                        September 2026
+                        <span class="badge badge-open">Not approved yet</span>
+                    </p>
+
+                    <h2 class="section-title">Projects in October 2026</h2>
+                    <p style="margin: 6px 0 2px">
+                        Acme Website
+                        <span class="muted" style="float: right">52h 30m</span>
+                    </p>
+                    <div
+                        style="
+                            height: 8px;
+                            background: #e4eaee;
+                            border-radius: 4px;
+                        "
+                    >
+                        <div
+                            style="
+                                height: 8px;
+                                width: 100%;
+                                background: #3b8fd9;
+                                border-radius: 4px;
+                            "
+                        ></div>
+                    </div>
+                    <p style="margin: 10px 0 2px">
+                        Globex Mobile App
+                        <span class="muted" style="float: right">24h 00m</span>
+                    </p>
+                    <div
+                        style="
+                            height: 8px;
+                            background: #e4eaee;
+                            border-radius: 4px;
+                        "
+                    >
+                        <div
+                            style="
+                                height: 8px;
+                                width: 46%;
+                                background: #3b8fd9;
+                                border-radius: 4px;
+                            "
+                        ></div>
+                    </div>
+                    <p style="margin: 10px 0 2px">
+                        Internal
+                        <span class="muted" style="float: right">11h 45m</span>
+                    </p>
+                    <div
+                        style="
+                            height: 8px;
+                            background: #e4eaee;
+                            border-radius: 4px;
+                        "
+                    >
+                        <div
+                            style="
+                                height: 8px;
+                                width: 22%;
+                                background: #3b8fd9;
+                                border-radius: 4px;
+                            "
+                        ></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: the home page, and the first menu item; the
+                logo links here and signing in lands here. It only shows
+                information; everything is changed on the other pages. Quick add
+                is the Timesheet's entry form and daily log without the month
+                calendar: the day arrows and Today button move the widget to
+                another day without changing the totals below, the day total
+                stays visible, and saving or deleting keeps the person on the
+                Dashboard (same rules as the Timesheet: 24-hour cap, 9-hour
+                warning, month locks). The totals count only the person's own
+                time (this week runs Monday to Sunday); the billable share is
+                empty when nothing is logged this month. "Needs attention" lists
+                weekdays without time in the last two weeks (inside months that
+                can still be changed), and, for the Owner, Admins and Managers,
+                how many people's previous month is still waiting for approval
+                (the Owner is not counted, as the Owner's time needs no
+                approval). The previous-month line is not shown for the Owner.
+            </div>
+        </main>
+    </body>
+</html>

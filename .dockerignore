@@ -1,0 +1,48 @@
+# Secrets and environment files: never bake these into an image.
+.env
+.env.*
+
+# VCS / editor / agent tooling
+.git
+.github
+.idea
+.vscode
+.claude
+.agents
+.cursor
+.junie
+.mcp.json
+AGENTS.md
+CLAUDE.md
+boost.json
+
+# Rebuilt inside the image (host copies contain Windows binaries and paths)
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+bootstrap/cache/*.php
+bootstrap/ssr
+
+# Runtime state: lives in volumes, not in the image
+storage/*
+database/*.sqlite
+*.log
+
+# Not needed at runtime
+tests
+docs
+wireframes
+.phpunit.cache
+.phpunit.result.cache
+test.txt
+deploy.sh
+deploy-docker.sh
+Dockerfile
+compose*.yaml
+.dockerignore

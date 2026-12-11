@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sitemap – Omni Time Tracker wireframes</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <main class="page page-wide">
+            <div class="brand" style="margin-top: 8px">
+                Omni <span>Time Tracker</span> &ndash; wireframes
+            </div>
+            <h1>Sitemap</h1>
+            <p class="muted">
+                All wireframe pages, grouped by section. The wireframes are
+                static: forms do not save and some links point to pages not
+                drawn yet.
+            </p>
+
+            <div class="sitemap">
+                <section class="card">
+                    <h2>Auth</h2>
+                    <p class="who-can">Everyone</p>
+                    <ul>
+                        <li>
+                            <a href="login.html" target="_blank" rel="noopener"
+                                >Login</a
+                            ><small>Email, password, remember me</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="login-session-expired.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Login (session expired)</a
+                            ><small
+                                >Same page with the expired-session
+                                message</small
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="forgot-password.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Forgot password</a
+                            ><small>Request a reset link</small>
+                        </li>
+                        <li>
+                            <a
+                                href="reset-password.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Reset password</a
+                            ><small
+                                >Also used for invitations; includes the
+                                invalid-link state</small
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="my-profile.html"
+                                target="_blank"
+                                rel="noopener"
+                                >My profile</a
+                            ><small
+                                >Picture, details, password, role and
+                                projects</small
+                            >
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Dashboard</h2>
+                    <p class="who-can">
+                        Everyone (the home page; the logo links here)
+                    </p>
+                    <ul>
+                        <li>
+                            <a
+                                href="dashboard.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Dashboard</a
+                            ><small
+                                >Quick add, totals, recent entries, what needs
+                                attention</small
+                            >
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Timesheet</h2>
+                    <p class="who-can">Everyone</p>
+                    <ul>
+                        <li>
+                            <a
+                                href="timesheet.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Timesheet</a
+                            ><small
+                                >Entry form, daily log and month calendar on one
+                                page (the main working screen)</small
+                            >
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>People</h2>
+                    <p class="who-can">
+                        Owner, Admins and Managers (Users do not see this menu)
+                    </p>
+                    <ul>
+                        <li>
+                            <a href="people.html" target="_blank" rel="noopener"
+                                >People list</a
+                            ><small
+                                >All people in one list (optionally grouped by
+                                project), multi-select filters; Add person for
+                                Owner and Admins</small
+                            >
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="person-detail.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Person detail</a
+                            ><small
+                                >Details, assignments, month status,
+                                delete</small
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="person-add.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Add person</a
+                            ><small>Owner and Admins only</small>
+                        </li>
+                        <li>
+                            <a
+                                href="month-approval.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Month approval list</a
+                            ><small>Past months only</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="month-approval-review.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Month approval review</a
+                            ><small>All entries, then Approve</small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Projects</h2>
+                    <p class="who-can">Everyone (read-only for Users)</p>
+                    <ul>
+                        <li>
+                            <a
+                                href="projects.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Projects list</a
+                            ><small>With sub-projects nested</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="project-detail.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Project detail</a
+                            ><small
+                                >Managers, people, sub-projects, activities,
+                                delete</small
+                            >
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="sub-project-detail.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Sub-project detail</a
+                            ><small>Name and Active switch only</small>
+                        </li>
+                        <li>
+                            <a
+                                href="project-add.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Add project</a
+                            ><small>Owner and Admins only</small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Activities</h2>
+                    <p class="who-can">
+                        Everyone (Owner and Admins can change)
+                    </p>
+                    <ul>
+                        <li>
+                            <a
+                                href="activities.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Activities list</a
+                            ><small>Flat catalogue</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="activity-detail.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Activity detail</a
+                            ><small>Owner and Admins only</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="activity-detail-legal-holiday.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Activity detail: Legal Holiday</a
+                            ><small>System variant with locked fields</small>
+                        </li>
+                        <li>
+                            <a
+                                href="activity-add.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Add activity</a
+                            ><small>Owner and Admins only</small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Settings</h2>
+                    <p class="who-can">Owner and Admins only</p>
+                    <ul>
+                        <li>
+                            <a
+                                href="settings.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Settings</a
+                            ><small>High daily hours warning</small>
+                        </li>
+                        <li>
+                            <a
+                                href="audit-log.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Audit log</a
+                            ><small>Read-only history with filters</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="audit-log-detail.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Audit log details</a
+                            ><small>Before and after values</small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>System</h2>
+                    <p class="who-can">Everyone</p>
+                    <ul>
+                        <li>
+                            <a
+                                href="error-403.html"
+                                target="_blank"
+                                rel="noopener"
+                                >403 Not allowed</a
+                            ><small>Role does not permit the page</small>
+                        </li>
+                        <li>
+                            <a
+                                href="error-404.html"
+                                target="_blank"
+                                rel="noopener"
+                                >404 Page not found</a
+                            ><small>Signed in</small>
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="error-404-signed-out.html"
+                                target="_blank"
+                                rel="noopener"
+                                >404 Page not found (signed out)</a
+                            ><small>Button goes to Login</small>
+                        </li>
+                    </ul>
+                </section>
+                <section class="card">
+                    <h2>Report</h2>
+                    <p class="who-can">
+                        Everyone (results limited to what the person may see)
+                    </p>
+                    <ul>
+                        <li>
+                            <a href="report.html" target="_blank" rel="noopener"
+                                >Report: grouped table</a
+                            ><small
+                                >Filters, summary totals, grouped hours</small
+                            >
+                        </li>
+                        <li class="sub">
+                            <a
+                                href="report-details.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Report: details</a
+                            ><small>Detailed time-entry table</small>
+                        </li>
+                        <li>
+                            <a
+                                href="report-calendar.html"
+                                target="_blank"
+                                rel="noopener"
+                                >Report: calendar view</a
+                            ><small
+                                >Hours per day, click a day for its
+                                entries</small
+                            >
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

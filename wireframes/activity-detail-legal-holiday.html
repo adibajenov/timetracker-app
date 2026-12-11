@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Activity detail – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html" class="active">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb">
+                <a href="activities.html">&larr; Activities</a>
+            </p>
+            <div class="page-head">
+                <h1>
+                    Legal Holiday <span class="badge badge-system">System</span>
+                </h1>
+            </div>
+
+            <section class="card">
+                <h2>Details</h2>
+                <div class="alert alert-success" role="status">
+                    Changes saved.
+                </div>
+                <form action="activity-detail.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="Legal Holiday"
+                            readonly
+                        />
+                        <p class="hint">
+                            Locked: Legal Holiday is a system activity.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label for="bill">Default billability</label
+                        ><select id="bill" disabled>
+                            <option>Non-billable</option>
+                        </select>
+                        <p class="hint">Locked as Non-billable.</p>
+                    </div>
+                    <div class="field">
+                        <label class="switch"
+                            ><input
+                                type="checkbox"
+                                name="active"
+                                checked
+                                disabled
+                            /><span class="track"></span>Active</label
+                        >
+                        <p class="hint">Cannot be deactivated.</p>
+                    </div>
+                    <button class="btn btn-auto" type="submit" disabled>
+                        Save
+                    </button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Projects using it</h2>
+                <p>
+                    <span class="badge badge-system"
+                        >Enabled on all projects</span
+                    >
+                </p>
+                <p class="hint">
+                    Legal Holiday is enabled on every project automatically and
+                    cannot be removed from any of them.
+                </p>
+            </section>
+
+            <section class="card danger-zone">
+                <h2>Deactivate or delete</h2>
+                <p>
+                    Legal Holiday is a system activity: it cannot be deactivated
+                    or deleted.
+                </p>
+                <div class="form-actions">
+                    <button
+                        class="btn btn-danger btn-auto"
+                        type="button"
+                        disabled
+                    >
+                        Delete permanently
+                    </button>
+                </div>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: only the Owner and Admins can open this page.
+                Every change is recorded in the audit log. Legal Holiday: name
+                and Non-billable setting are locked, it cannot be deactivated or
+                deleted, and it is enabled on every project.
+            </div>
+        </main>
+    </body>
+</html>

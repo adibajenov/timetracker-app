@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Person detail – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html" class="active">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb"><a href="people.html">&larr; People</a></p>
+            <div class="page-head">
+                <div class="who">
+                    <span class="avatar avatar-lg">JS</span>
+                    <div>
+                        <h1>John Smith</h1>
+                        <span class="muted"
+                            >User &middot; john.smith@example.com</span
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <section class="card">
+                <h2>Details</h2>
+                <div class="alert alert-success" role="status">
+                    Changes saved.
+                </div>
+                <form action="person-detail.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="John Smith"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label
+                        ><input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value="john.smith@example.com"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label for="role">Role</label>
+                        <select id="role" name="role">
+                            <option>User</option>
+                            <option selected>Admin</option>
+                        </select>
+                        <p class="hint">
+                            The Owner role cannot be assigned: there is a single
+                            Owner account. Manager is set per project below, so
+                            a person can be an Admin and a Manager at the same
+                            time.
+                        </p>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-auto" type="submit">Save</button>
+                        <button
+                            class="btn btn-secondary btn-auto"
+                            type="button"
+                        >
+                            Send password setup link
+                        </button>
+                    </div>
+                </form>
+                <p class="hint">
+                    The profile picture can only be changed by the person
+                    themselves, on My profile.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Project assignments</h2>
+                <p class="hint" style="margin-top: -8px">
+                    Assignment is at project level: the person can use all of a
+                    project's sub-projects.
+                </p>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Manager</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Acme Website</td>
+                            <td>
+                                <label class="checkbox"
+                                    ><input type="checkbox" checked />
+                                    Manager</label
+                                >
+                            </td>
+                            <td class="num">
+                                <button class="link-btn danger" type="button">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Internal
+                                <span class="badge badge-system">System</span>
+                            </td>
+                            <td class="muted">&ndash;</td>
+                            <td class="num muted">Always assigned</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <form
+                    class="filters"
+                    style="margin: 12px 0 0"
+                    action="person-detail.html"
+                    method="post"
+                >
+                    <select name="project" aria-label="Project to add">
+                        <option>Globex Mobile App</option>
+                    </select>
+                    <button class="btn btn-secondary btn-auto" type="submit">
+                        Add assignment
+                    </button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Month status</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>October 2026</td>
+                            <td><span class="badge">In progress</span></td>
+                            <td class="muted">Cannot be approved yet</td>
+                        </tr>
+                        <tr>
+                            <td>September 2026</td>
+                            <td><span class="badge badge-open">Open</span></td>
+                            <td class="num">
+                                <a href="month-approval-review.html"
+                                    >Go to Month approval</a
+                                >
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card danger-zone">
+                <h2>Delete person</h2>
+                <p>
+                    Only the Owner can delete a person. <b>Delete</b> hides the
+                    person: they can no longer sign in and disappear from lists
+                    and pickers, while their past time stays in history and
+                    reports.
+                </p>
+                <div class="form-actions">
+                    <button
+                        class="btn btn-danger-outline btn-auto"
+                        type="button"
+                    >
+                        Delete person
+                    </button>
+                    <button
+                        class="btn btn-danger btn-auto"
+                        type="button"
+                        disabled
+                    >
+                        Delete permanently
+                    </button>
+                </div>
+                <p class="hint">
+                    Delete permanently is available only when the person has no
+                    time logged. Here it is disabled: "Time has been logged for
+                    this person, so they can only be deleted (hidden), not
+                    removed permanently."
+                </p>
+                <!-- Confirmation dialogs: Delete: "This person will no longer be able to sign in..."; Delete permanently: "This cannot be undone." -->
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: for the Owner the Month status rows read "Not
+                needed" (the Owner's time is not approved). Name, Email and Role
+                (User or Admin) are editable by the Owner and Admins only. Roles
+                combine: ticking Manager on a project makes the person a manager
+                of it, also when they are an Admin; the person then sees both
+                the Admin and the Manager views and gets both kinds of email
+                (never the same email twice). Managers see people on their
+                projects but cannot change name, email, role, the Manager flag
+                or anyone's time; they can add or remove assignments only for
+                projects they manage. The Internal assignment cannot be removed.
+                The Delete section is shown to the Owner only. Every change is
+                recorded in the audit log.
+            </div>
+        </main>
+    </body>
+</html>

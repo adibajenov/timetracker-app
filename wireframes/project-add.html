@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Add project – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb">
+                <a href="projects.html">&larr; Projects</a>
+            </p>
+            <div class="page-head"><h1>Add project</h1></div>
+            <section class="card">
+                <form action="project-add.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            autofocus
+                        />
+                        <p class="error-text">
+                            A project with this name already exists.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="switch"
+                            ><input
+                                type="checkbox"
+                                name="active"
+                                checked
+                            /><span class="track"></span>Active</label
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="managers"
+                            >Managers
+                            <span class="muted">(optional)</span></label
+                        >
+                        <select
+                            id="managers"
+                            name="managers[]"
+                            multiple
+                            size="3"
+                        >
+                            <option>Jane Doe</option>
+                            <option>Peter Novak</option>
+                        </select>
+                        <p class="hint">Hold Ctrl or Cmd to choose several.</p>
+                    </div>
+                    <div class="field">
+                        <label for="people"
+                            >People <span class="muted">(optional)</span></label
+                        >
+                        <select id="people" name="people[]" multiple size="4">
+                            <option>John Smith</option>
+                            <option>Maria Garcia</option>
+                            <option>Jane Doe</option>
+                            <option>Peter Novak</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label
+                            >Activities
+                            <span class="muted">(optional)</span></label
+                        >
+                        <div>
+                            <label class="checkbox"
+                                ><input type="checkbox" checked disabled />
+                                Legal Holiday
+                                <span class="badge badge-system"
+                                    >Enabled automatically</span
+                                ></label
+                            >
+                        </div>
+                        <div>
+                            <label class="checkbox"
+                                ><input type="checkbox" /> Development</label
+                            >
+                        </div>
+                        <div>
+                            <label class="checkbox"
+                                ><input type="checkbox" /> Design</label
+                            >
+                        </div>
+                        <div>
+                            <label class="checkbox"
+                                ><input type="checkbox" /> Testing (QA)</label
+                            >
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-auto" type="submit">
+                            Add project</button
+                        ><a href="projects.html">Cancel</a>
+                    </div>
+                </form>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: only the Owner and Admins can open this page
+                (others get a 403). Add project creates the project and opens
+                its detail page, where sub-projects can be added. The red name
+                error shows only when the name already exists. Managers cannot
+                create top-level projects; they add sub-projects on Project
+                detail.
+            </div>
+        </main>
+    </body>
+</html>

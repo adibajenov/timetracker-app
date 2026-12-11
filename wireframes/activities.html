@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Activities – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html" class="active">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <div class="page-head">
+                <h1>Activities</h1>
+                <a class="btn btn-auto" href="activity-add.html"
+                    >Add activity</a
+                >
+            </div>
+
+            <form class="filters" action="activities.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search by name"
+                    aria-label="Search"
+                />
+                <select name="billability" aria-label="Default billability">
+                    <option value="">All billability</option>
+                    <option>Billable</option>
+                    <option>Non-billable</option>
+                    <option>Configurable</option>
+                </select>
+                <select name="status" aria-label="Status">
+                    <option>All</option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                </select>
+                <button class="btn btn-secondary btn-auto" type="submit">
+                    Filter
+                </button>
+            </form>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Default billability</th>
+                        <th>Status</th>
+                        <th class="num">Projects using it</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <a href="activity-detail-legal-holiday.html"
+                                >Legal Holiday</a
+                            >
+                            <span class="badge badge-system">System</span>
+                        </td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable (locked)</span
+                            >
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">All</td>
+                    </tr>
+                    <tr>
+                        <td><a href="activity-detail.html">Bench</a></td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable (locked)</span
+                            >
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">1</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="activity-detail.html"
+                                >Business Development</a
+                            >
+                        </td>
+                        <td>
+                            <span class="badge">Configurable per project</span>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">3</td>
+                    </tr>
+                    <tr>
+                        <td><a href="activity-detail.html">Design</a></td>
+                        <td>
+                            <span class="badge">Configurable per project</span>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">9</td>
+                    </tr>
+                    <tr>
+                        <td><a href="activity-detail.html">Development</a></td>
+                        <td>
+                            <span class="badge">Configurable per project</span>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">10</td>
+                    </tr>
+                    <tr>
+                        <td><a href="activity-detail.html">Estimations</a></td>
+                        <td>
+                            <span class="badge">Configurable per project</span>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">4</td>
+                    </tr>
+                    <tr class="inactive">
+                        <td>
+                            <a href="activity-detail.html"
+                                >Pre-2026 Migration</a
+                            >
+                        </td>
+                        <td>
+                            <span class="badge">Configurable per project</span>
+                        </td>
+                        <td>
+                            <span class="badge badge-inactive">Inactive</span>
+                        </td>
+                        <td class="num">1</td>
+                    </tr>
+                    <tr>
+                        <td><a href="activity-detail.html">Vacation</a></td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable (locked)</span
+                            >
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="num">1</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: the central catalogue, one row per activity (a
+                flat list). Status defaults to All. The Owner and Admins can
+                open and change activities; Managers see this list read-only
+                (they choose each project's activities on Project detail); Users
+                see a read-only list of the activities on their projects. The
+                Add activity button is shown only to the Owner and Admins.
+            </div>
+        </main>
+    </body>
+</html>

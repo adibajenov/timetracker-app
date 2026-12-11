@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Page not found – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <div class="error-box">
+                <div class="code">404</div>
+                <h1>Page not found</h1>
+                <p>We could not find that page.</p>
+                <a class="btn" href="dashboard.html">Back to the Dashboard</a>
+            </div>
+
+            <div class="note" style="max-width: none; margin-top: 40px">
+                Wireframe notes: shown when the address does not exist, when a
+                record has been deleted, or when a person opens a record outside
+                their scope (for example another person's profile or a project
+                they have no access to), so that existence is not revealed.
+                Signed-in people keep the normal menu and the button leads back
+                to the Dashboard.
+            </div>
+        </main>
+    </body>
+</html>

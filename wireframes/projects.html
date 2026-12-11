@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Projects – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <div class="page-head">
+                <h1>Projects</h1>
+                <a class="btn btn-auto" href="project-add.html">Add project</a>
+            </div>
+
+            <form class="filters" action="projects.html" method="get">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search by name"
+                    aria-label="Search"
+                />
+                <select name="status" aria-label="Status">
+                    <option>All</option>
+                    <option>Active</option>
+                    <option>Inactive</option>
+                </select>
+                <select name="manager" aria-label="Manager">
+                    <option value="">All managers</option>
+                    <option>Jane Doe</option>
+                    <option>Peter Novak</option>
+                </select>
+                <button class="btn btn-secondary btn-auto" type="submit">
+                    Filter
+                </button>
+            </form>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Managers</th>
+                        <th class="num">People</th>
+                        <th class="num">Sub-projects</th>
+                        <th class="num">Activities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="project-detail.html">Acme Website</a></td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td>Jane Doe</td>
+                        <td class="num">3</td>
+                        <td class="num">2</td>
+                        <td class="num">12</td>
+                    </tr>
+                    <tr class="sub">
+                        <td><a href="sub-project-detail.html">Phase 1</a></td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="muted">Same as project</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                    </tr>
+                    <tr class="sub">
+                        <td>
+                            <a href="sub-project-detail.html">Maintenance</a>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td class="muted">Same as project</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="project-detail.html">Globex Mobile App</a>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td>Peter Novak</td>
+                        <td class="num">3</td>
+                        <td class="num">0</td>
+                        <td class="num">10</td>
+                    </tr>
+                    <tr class="inactive">
+                        <td>
+                            <a href="project-detail.html">Initech Migration</a>
+                        </td>
+                        <td>
+                            <span class="badge badge-inactive">Inactive</span>
+                        </td>
+                        <td>Peter Novak</td>
+                        <td class="num">1</td>
+                        <td class="num">1</td>
+                        <td class="num">8</td>
+                    </tr>
+                    <tr class="sub inactive">
+                        <td><a href="sub-project-detail.html">Discovery</a></td>
+                        <td>
+                            <span class="badge badge-inactive">Inactive</span>
+                        </td>
+                        <td class="muted">Same as project</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                        <td class="muted num">&ndash;</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="project-detail.html">Internal</a>
+                            <span class="badge badge-system">System</span>
+                        </td>
+                        <td><span class="badge badge-open">Active</span></td>
+                        <td>&ndash;</td>
+                        <td class="num">4</td>
+                        <td class="num">4</td>
+                        <td class="num">11</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: one row per project with its sub-projects
+                nested underneath. Status defaults to All. Deleted projects
+                never appear. Owner and Admins see every project; Managers see
+                the projects they manage; Users see only their assigned
+                projects, read-only and without the management columns. The Add
+                project button is shown only to the Owner and Admins. Clicking a
+                project opens Project detail; clicking a sub-project opens its
+                simple page.
+            </div>
+        </main>
+    </body>
+</html>

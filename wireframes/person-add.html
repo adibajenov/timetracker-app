@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Add person – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html" class="active">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb"><a href="people.html">&larr; People</a></p>
+            <div class="page-head"><h1>Add person</h1></div>
+
+            <section class="card">
+                <form action="person-add.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            required
+                            autofocus
+                        />
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required />
+                        <p class="error-text">
+                            A person with this email already exists.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label for="role">Role</label>
+                        <select id="role" name="role">
+                            <option>User</option>
+                            <option>Admin</option>
+                        </select>
+                        <p class="hint">
+                            Manager is not a role here: tick Manager on a
+                            project below to make the person a manager of that
+                            project. An Admin can also be a manager.
+                        </p>
+                    </div>
+
+                    <h2 style="font-size: 16px; margin: 20px 0 4px">
+                        Project assignments
+                        <span class="muted" style="font-weight: 400"
+                            >(optional)</span
+                        >
+                    </h2>
+                    <p class="hint" style="margin: 0 0 8px">
+                        Projects only; the person can use all sub-projects.
+                        Internal is added automatically.
+                    </p>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Manager</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <select
+                                        name="projects[]"
+                                        aria-label="Project"
+                                    >
+                                        <option>Acme Website</option>
+                                        <option>Globex Mobile App</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <label class="checkbox"
+                                        ><input type="checkbox" />
+                                        Manager</label
+                                    >
+                                </td>
+                                <td class="num">
+                                    <button
+                                        class="link-btn danger"
+                                        type="button"
+                                    >
+                                        Remove
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        <button
+                            class="btn btn-secondary btn-auto btn-sm"
+                            type="button"
+                            style="margin-top: 8px"
+                        >
+                            Add another project
+                        </button>
+                    </p>
+
+                    <div class="form-actions">
+                        <button class="btn btn-auto" type="submit">
+                            Add person</button
+                        ><a href="people.html">Cancel</a>
+                    </div>
+                </form>
+            </section>
+
+            <!-- After success -->
+            <div class="alert alert-success" role="status">
+                Jane Doe was added and an invitation was emailed.
+                <a href="person-detail.html">Open their page</a> &middot;
+                <a href="person-add.html">Add another person</a>
+            </div>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: only the Owner and Admins can open this page
+                (others get a 403). There is no self-registration. Add person
+                creates the account and emails an invitation with a link to the
+                Reset password page, valid for 7 days. The red email error and
+                the green success message show only in those cases.
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,113 @@
+# Local development stack.  Usage:  docker compose up -d --build
+#
+# Deliberately no ${VAR} interpolation here: Compose auto-loads the project's
+# .env for interpolation, and that file belongs to the Herd setup. Container
+# settings below override whatever .env says (real env vars win over .env).
+
+name: timetracker
+
+x-app: &app
+  build:
+    context: .
+    target: dev
+  image: timetracker-dev
+  volumes:
+    - .:/var/www/html
+    # Named volumes keep the host's Windows vendor/ and node_modules/ out of the container.
+    - vendor:/var/www/html/vendor
+    - node_modules:/var/www/html/node_modules
+  environment: &app-env
+    APP_ENV: local
+    APP_DEBUG: "true"
+    # 127.0.0.1 rather than localhost: avoids the IPv6 (::1) refusal some Windows/WSL setups hit.
+    APP_URL: http://127.0.0.1:8000
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_DATABASE: timetracker
+    DB_USERNAME: timetracker
+    DB_PASSWORD: secret
+    MAIL_MAILER: smtp
+    MAIL_SCHEME: "null"
+    MAIL_HOST: mailpit
+    MAIL_PORT: "1025"
+    MAIL_USERNAME: "null"
+    MAIL_PASSWORD: "null"
+    GMAIL_APP_PASSWORD: ""
+
+services:
+  app:
+    <<: *app
+    environment:
+      <<: *app-env
+      # Migrate on start so queue and scheduler (which wait for app) find their tables.
+      RUN_MIGRATIONS: "true"
+    ports:
+      - "8000:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      # The first start runs composer install, which can take a few minutes.
+      start_period: 300s
+
+  queue:
+    <<: *app
+    command: ["php", "artisan", "queue:listen", "--tries=1"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  vite:
+    <<: *app
+    command: ["vite-dev.sh"]
+    environment:
+      <<: *app-env
+      # Bind-mounted files changed on the host (git pull) raise no inotify events here.
+      VITE_USE_POLLING: "true"
+    ports:
+      - "5173:5173"
+    depends_on:
+      app:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: timetracker
+      MYSQL_USER: timetracker
+      MYSQL_PASSWORD: secret
+    ports:
+      # 3307 on the host so it does not clash with Herd's MySQL on 3306.
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Catches outgoing mail. Web UI: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+
+volumes:
+  vendor:
+  node_modules:
+  mysql-data:

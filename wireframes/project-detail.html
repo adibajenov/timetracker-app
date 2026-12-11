@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Project detail – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb">
+                <a href="projects.html">&larr; Projects</a>
+            </p>
+            <div class="page-head">
+                <h1>Acme Website</h1>
+                <span class="badge badge-open">Active</span>
+            </div>
+
+            <section class="card">
+                <h2>Details</h2>
+                <div class="alert alert-success" role="status">
+                    Changes saved.
+                </div>
+                <form action="project-detail.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="Acme Website"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label class="switch"
+                            ><input
+                                type="checkbox"
+                                name="active"
+                                checked
+                            /><span class="track"></span>Active</label
+                        >
+                        <p class="hint">
+                            An inactive project accepts no new time entries and
+                            is hidden from the entry form. It is left out of
+                            reports unless time was logged on it in the reported
+                            period. Existing time is never touched.
+                        </p>
+                    </div>
+                    <button class="btn btn-auto" type="submit">Save</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Managers</h2>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="who">
+                                    <span class="avatar avatar-sm">JD</span>Jane
+                                    Doe
+                                </div>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn danger" type="button">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-add">
+                    <select aria-label="Person">
+                        <option>John Smith</option>
+                        <option>Maria Garcia</option></select
+                    ><button class="btn btn-secondary btn-auto" type="button">
+                        Add manager
+                    </button>
+                </div>
+                <p class="hint">Only the Owner and Admins change this list.</p>
+            </section>
+
+            <section class="card">
+                <h2>People</h2>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="who">
+                                    <span class="avatar avatar-sm">JD</span>Jane
+                                    Doe
+                                    <span class="badge badge-manager"
+                                        >Manager</span
+                                    >
+                                </div>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn danger" type="button">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="who">
+                                    <span class="avatar avatar-sm">JS</span>John
+                                    Smith
+                                </div>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn danger" type="button">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="who">
+                                    <span class="avatar avatar-sm">MG</span
+                                    >Maria Garcia
+                                </div>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn danger" type="button">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-add">
+                    <select aria-label="Person">
+                        <option>Peter Novak</option></select
+                    ><button class="btn btn-secondary btn-auto" type="button">
+                        Add person
+                    </button>
+                </div>
+                <p class="hint">
+                    The project's own Active switch is the only active/inactive
+                    flag; there is no separate status per person.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Sub-projects</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Active</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <a href="sub-project-detail.html">Phase 1</a>
+                            </td>
+                            <td>
+                                <label class="switch"
+                                    ><input
+                                        type="checkbox"
+                                        name="sp1"
+                                        checked /><span class="track"></span
+                                ></label>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn" type="button">
+                                    Rename
+                                </button>
+                                &middot;
+                                <button class="link-btn danger" type="button">
+                                    Delete
+                                </button>
+                                &middot;
+                                <button
+                                    class="link-btn danger"
+                                    type="button"
+                                    disabled
+                                    title="Time has been tracked on this sub-project"
+                                >
+                                    Delete permanently
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="sub-project-detail.html"
+                                    >Maintenance</a
+                                >
+                            </td>
+                            <td>
+                                <label class="switch"
+                                    ><input
+                                        type="checkbox"
+                                        name="sp2"
+                                        checked /><span class="track"></span
+                                ></label>
+                            </td>
+                            <td class="num">
+                                <button class="link-btn" type="button">
+                                    Rename
+                                </button>
+                                &middot;
+                                <button class="link-btn danger" type="button">
+                                    Delete
+                                </button>
+                                &middot;
+                                <button class="link-btn danger" type="button">
+                                    Delete permanently
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-add">
+                    <input
+                        type="text"
+                        placeholder="Sub-project name"
+                        aria-label="Sub-project name"
+                    /><button class="btn btn-secondary btn-auto" type="button">
+                        Add sub-project
+                    </button>
+                </div>
+                <p class="hint">
+                    Sub-projects stay one level deep. Delete permanently is
+                    offered only when no time has been tracked on the
+                    sub-project (shown disabled for Phase 1).
+                </p>
+            </section>
+
+            <section class="card">
+                <h2>Activities</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Enabled activity</th>
+                            <th>Billing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    checked
+                                    disabled
+                                    aria-label="Enable Legal Holiday"
+                                />
+                                Legal Holiday
+                                <span class="badge badge-system"
+                                    >Always enabled</span
+                                >
+                            </td>
+                            <td>
+                                <span class="badge badge-nonbillable"
+                                    >Non-billable (locked)</span
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    checked
+                                    aria-label="Enable Development"
+                                />
+                                Development
+                            </td>
+                            <td>
+                                <select aria-label="Billing for Development">
+                                    <option>Billable</option>
+                                    <option>Non-billable</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    checked
+                                    aria-label="Enable Design"
+                                />
+                                Design
+                            </td>
+                            <td>
+                                <select aria-label="Billing for Design">
+                                    <option>Billable</option>
+                                    <option>Non-billable</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    checked
+                                    aria-label="Enable Testing (QA)"
+                                />
+                                Testing (QA)
+                            </td>
+                            <td>
+                                <select aria-label="Billing for Testing (QA)">
+                                    <option>Billable</option>
+                                    <option>Non-billable</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    aria-label="Enable Estimations"
+                                />
+                                Estimations
+                            </td>
+                            <td>
+                                <select aria-label="Billing for Estimations">
+                                    <option>Billable</option>
+                                    <option>Non-billable</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    checked
+                                    aria-label="Enable Vacation"
+                                />
+                                Vacation
+                            </td>
+                            <td>
+                                <span class="badge badge-nonbillable"
+                                    >Non-billable (locked)</span
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    aria-label="Enable Bench"
+                                />
+                                Bench
+                            </td>
+                            <td>
+                                <span class="badge badge-nonbillable"
+                                    >Non-billable (locked)</span
+                                >
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="hint">
+                    Legal Holiday is always enabled. Always non-billable
+                    activities show a locked label; for the others the project
+                    picks Billable or Non-billable.
+                </p>
+                <div class="form-actions">
+                    <button class="btn btn-auto" type="button">
+                        Save activities
+                    </button>
+                </div>
+            </section>
+
+            <section class="card danger-zone">
+                <h2>Delete project</h2>
+                <p>
+                    <b>Delete</b> hides the project: it disappears from lists
+                    and the entry form, no new time can be added, and its past
+                    time stays in reports. Its sub-projects are hidden too.
+                </p>
+                <div class="form-actions">
+                    <button
+                        class="btn btn-danger-outline btn-auto"
+                        type="button"
+                    >
+                        Delete project
+                    </button>
+                    <button
+                        class="btn btn-danger btn-auto"
+                        type="button"
+                        disabled
+                    >
+                        Delete permanently
+                    </button>
+                </div>
+                <p class="hint">
+                    Delete permanently is offered only when no time has ever
+                    been tracked on the project or its sub-projects. Here it is
+                    disabled: "Time has been tracked on this project, so it can
+                    only be deleted (hidden), not removed permanently."
+                </p>
+                <!-- Confirmations: Delete explains what is hidden; Delete permanently: "This cannot be undone." and is checked again when confirmed. -->
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: Managers can open only projects they manage and
+                change People, Sub-projects and Activities; only the Owner and
+                Admins change the Managers list and delete the project. Name and
+                Active are saved by the Owner, Admins and the project's
+                Managers. Users see the project read-only. Every change is
+                recorded in the audit log; a permanent delete stores a snapshot
+                of what was removed.
+            </div>
+        </main>
+    </body>
+</html>

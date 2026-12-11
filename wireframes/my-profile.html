@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>My profile – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <h1>My profile</h1>
+
+            <section class="card">
+                <h2>Profile picture <span class="badge">Optional</span></h2>
+                <div class="picture-row">
+                    <!-- Initials circle shown when no picture is set -->
+                    <span class="avatar avatar-lg">JD</span>
+                    <div>
+                        <div class="picture-actions">
+                            <input
+                                type="file"
+                                name="picture"
+                                accept="image/jpeg,image/png,image/webp"
+                            />
+                            <button
+                                class="btn btn-secondary btn-auto"
+                                type="button"
+                            >
+                                Remove picture
+                            </button>
+                        </div>
+                        <p class="hint">
+                            JPG, PNG or WebP, up to 2 MB. Shown as a square
+                            crop. Saved as soon as you choose a file.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Profile details</h2>
+                <div class="alert alert-success" role="status">
+                    Profile saved.
+                </div>
+                <form action="my-profile.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="Jane Doe"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value="jane.doe@example.com"
+                            required
+                        />
+                        <p class="hint">
+                            This is your login. Changing it asks for your
+                            current password.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label for="email_password">Current password</label>
+                        <input
+                            id="email_password"
+                            name="current_password"
+                            type="password"
+                            autocomplete="current-password"
+                        />
+                        <p class="hint">
+                            Only needed when you change your email.
+                        </p>
+                    </div>
+                    <button class="btn btn-auto" type="submit">Save</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Change password</h2>
+                <form action="my-profile.html" method="post">
+                    <div class="field">
+                        <label for="current_password">Current password</label>
+                        <input
+                            id="current_password"
+                            name="current_password"
+                            type="password"
+                            required
+                            autocomplete="current-password"
+                        />
+                        <p class="error-text">
+                            The current password is incorrect.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label for="new_password">New password</label>
+                        <input
+                            id="new_password"
+                            name="password"
+                            type="password"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                        />
+                        <p class="hint">At least 8 characters.</p>
+                    </div>
+                    <div class="field">
+                        <label for="new_password_confirmation"
+                            >Confirm new password</label
+                        >
+                        <input
+                            id="new_password_confirmation"
+                            name="password_confirmation"
+                            type="password"
+                            required
+                            autocomplete="new-password"
+                        />
+                    </div>
+                    <button class="btn btn-auto" type="submit">
+                        Change password
+                    </button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Account information</h2>
+                <dl class="info-list">
+                    <dt>Role</dt>
+                    <dd>Admin</dd>
+                    <dt>Manager of</dt>
+                    <dd>Acme Website</dd>
+                    <dt>Projects</dt>
+                    <dd>Internal, Acme Website, Globex Mobile App</dd>
+                </dl>
+                <p class="hint">
+                    Read-only. Role, the projects you manage and your project
+                    assignments are changed by an Admin or the relevant Manager
+                    on the People pages.
+                </p>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: My profile is opened from the user menu (top
+                right), not the main menu. Each person edits only their own
+                profile. Only the person can add, change or remove their
+                picture. The green and red messages show only after saving or on
+                an error. There is no delete-account option.
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Report details – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html" class="active">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <div class="page-head"><h1>Report</h1></div>
+            <form class="card report-filters" action="report.html" method="get">
+                <div class="row">
+                    <div>
+                        <div
+                            class="muted"
+                            style="
+                                font-size: 13px;
+                                font-weight: 600;
+                                margin-bottom: 4px;
+                            "
+                        >
+                            Period
+                        </div>
+                        <select name="preset" aria-label="Period">
+                            <option>This week</option>
+                            <option selected>This month</option>
+                            <option>This quarter</option>
+                            <option>This year</option>
+                            <option>Custom</option>
+                        </select>
+                    </div>
+                    <div class="presets" style="align-self: flex-end">
+                        <a href="#" aria-label="Previous period">&larr;</a
+                        ><a href="#" aria-label="Next period">&rarr;</a>
+                    </div>
+                    <label class="fl"
+                        >From<input type="date" name="from" value="2026-10-01"
+                    /></label>
+                    <label class="fl"
+                        >To<input type="date" name="to" value="2026-10-31"
+                    /></label>
+                </div>
+                <div class="row">
+                    <label class="fl"
+                        >Group by<select name="group">
+                            <option>Period</option>
+                            <option>Resource</option>
+                            <option selected>Project</option>
+                            <option>Sub-project</option>
+                            <option>Activity</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Then by<select name="then">
+                            <option>None</option>
+                            <option>Period</option>
+                            <option selected>Resource</option>
+                            <option>Project</option>
+                            <option>Sub-project</option>
+                            <option>Activity</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Person<select name="person">
+                            <option>All people</option>
+                            <option>Jane Doe</option>
+                            <option>John Smith</option>
+                            <option>Maria Garcia</option>
+                            <option>Peter Novak</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Project<select name="project">
+                            <option>All projects</option>
+                            <option>Acme Website</option>
+                            <option>Globex Mobile App</option>
+                            <option>Initech Migration</option>
+                            <option>Internal</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Sub-project<select name="subproject">
+                            <option>All sub-projects</option>
+                            <option>Phase 1</option>
+                            <option>Maintenance</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Activity<select name="activity">
+                            <option>All activities</option>
+                            <option>Development</option>
+                            <option>Design</option>
+                            <option>Testing (QA)</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Billing<select name="billing">
+                            <option>All</option>
+                            <option>Billable</option>
+                            <option>Non-billable</option>
+                        </select></label
+                    >
+                    <label class="fl"
+                        >Approval status<select name="approval">
+                            <option>All</option>
+                            <option>Approved</option>
+                            <option>Not approved</option>
+                        </select></label
+                    >
+                </div>
+                <div class="row">
+                    <label class="fl"
+                        >Sub-projects<select name="rollup">
+                            <option>Show separately</option>
+                            <option>Roll up under the parent project</option>
+                        </select></label
+                    >
+                    <button class="btn btn-auto" type="submit">Apply</button>
+                    <a href="report.html">Reset filters</a>
+                </div>
+            </form>
+            <div class="summary">
+                <div class="stat">
+                    <div class="label">Total hours</div>
+                    <div class="value">196.50</div>
+                    <div class="pct">87 entries found</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Billable hours</div>
+                    <div class="value">164.50</div>
+                    <div class="pct">83.7% of total</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Non-billable hours</div>
+                    <div class="value">32.00</div>
+                    <div class="pct">16.3% of total</div>
+                </div>
+            </div>
+            <div class="view-bar">
+                <div class="tabs">
+                    <a href="report.html" class="active">Table</a
+                    ><a href="report-calendar.html">Calendar</a>
+                </div>
+                <div class="tabs">
+                    <a href="report.html">Grouped</a
+                    ><a href="report-details.html" class="active">Details</a>
+                </div>
+                <span class="spacer"></span
+                ><span class="muted">1 Oct &ndash; 31 Oct 2026</span>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Person</th>
+                        <th>Project</th>
+                        <th>Sub-project</th>
+                        <th>Activity</th>
+                        <th>Billing</th>
+                        <th>Approval</th>
+                        <th class="num">Hours</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="nowrap">1 Oct</td>
+                        <td>John Smith</td>
+                        <td>Acme Website</td>
+                        <td>Phase 1</td>
+                        <td>Development</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">8.00</td>
+                        <td>Sprint planning and API work</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">1 Oct</td>
+                        <td>Maria Garcia</td>
+                        <td>Globex Mobile App</td>
+                        <td>&ndash;</td>
+                        <td>Design</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">6.00</td>
+                        <td>Login screen mockups</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">1 Oct</td>
+                        <td>Peter Novak</td>
+                        <td>Globex Mobile App</td>
+                        <td>&ndash;</td>
+                        <td>Project Management</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">3.00</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">1 Oct</td>
+                        <td>Jane Doe</td>
+                        <td>Internal</td>
+                        <td>&ndash;</td>
+                        <td>Communications</td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable</span
+                            >
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">2.50</td>
+                        <td>Team meeting</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">2 Oct</td>
+                        <td>John Smith</td>
+                        <td>Acme Website</td>
+                        <td>Phase 1</td>
+                        <td>Development</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">6.50</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">2 Oct</td>
+                        <td>John Smith</td>
+                        <td>Internal</td>
+                        <td>&ndash;</td>
+                        <td>Communications</td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable</span
+                            >
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">1.50</td>
+                        <td>Weekly sync</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">2 Oct</td>
+                        <td>Maria Garcia</td>
+                        <td>Acme Website</td>
+                        <td>Maintenance</td>
+                        <td>Testing (QA)</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">4.00</td>
+                        <td>Regression pass</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">2 Oct</td>
+                        <td>Maria Garcia</td>
+                        <td>Acme Website</td>
+                        <td>Maintenance</td>
+                        <td>Operations/Reporting</td>
+                        <td>
+                            <span class="badge badge-nonbillable"
+                                >Non-billable</span
+                            >
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">1.50</td>
+                        <td>Status report</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">2 Oct</td>
+                        <td>Peter Novak</td>
+                        <td>Initech Migration</td>
+                        <td>&ndash;</td>
+                        <td>Estimations</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">3.00</td>
+                        <td>Inactive project</td>
+                    </tr>
+                    <tr>
+                        <td class="nowrap">5 Oct</td>
+                        <td>Jane Doe</td>
+                        <td>Acme Website</td>
+                        <td>Phase 1</td>
+                        <td>Design</td>
+                        <td>
+                            <span class="badge badge-billable">Billable</span>
+                        </td>
+                        <td><span class="badge badge">Not approved</span></td>
+                        <td class="num">7.50</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pager">
+                <span
+                    >Showing 1&ndash;10 of 87 (50 per page, sorted by
+                    date)</span
+                >
+                <span class="links"
+                    ><button
+                        class="btn btn-secondary btn-auto btn-sm"
+                        type="button"
+                        disabled
+                    >
+                        Previous</button
+                    ><button
+                        class="btn btn-secondary btn-auto btn-sm"
+                        type="button"
+                    >
+                        Next
+                    </button></span
+                >
+            </div>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: everyone can open the Report menu, but results
+                are limited to what the person may see: Owner and Admins see
+                everyone's time; Managers see the time booked on the projects
+                they manage (all people) plus their own; Users see only their
+                own time and do not get the Person filter. Pickers list only
+                what the person may see. All durations are decimal hours (1 h 30
+                min = 1.5; 20 min = 0.33). A CSV export button arrives in v3,
+                not v1. Details view: the detailed time-entry table (Date,
+                Person, Project, Sub-project, Activity, Billable or
+                Non-billable, Approval status, Hours, Notes), sorted by date, 50
+                rows per page. The entries are read-only. The Approval column
+                follows the person's month: current-month entries are always Not
+                approved because the current month cannot be approved yet.
+            </div>
+        </main>
+    </body>
+</html>

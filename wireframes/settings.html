@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Settings – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html" class="active">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <nav class="subtabs">
+                <a href="settings.html" class="active">Settings</a
+                ><a href="audit-log.html">Audit log</a>
+            </nav>
+            <div class="page-head"><h1>Settings</h1></div>
+
+            <section class="card">
+                <div class="alert alert-success" role="status">
+                    Settings saved.
+                </div>
+                <form action="settings.html" method="post">
+                    <div class="field">
+                        <label for="threshold">High daily hours warning</label>
+                        <input
+                            id="threshold"
+                            name="high_daily_hours_threshold"
+                            type="number"
+                            min="1"
+                            max="24"
+                            step="1"
+                            value="9"
+                            required
+                            style="max-width: 120px"
+                        />
+                        <p class="hint">
+                            Hours per day above which the Timesheet shows a
+                            warning. It is a warning only and never blocks
+                            saving. Whole number from 1 to 24.
+                        </p>
+                        <p class="error-text">
+                            Enter a whole number between 1 and 24.
+                        </p>
+                    </div>
+                    <button class="btn btn-auto" type="submit">Save</button>
+                </form>
+                <p class="hint" style="margin-top: 16px">
+                    Last changed by Jane Doe on 2 Oct 2026, 14:20.
+                </p>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: available only to the Owner and Admins
+                (everyone else gets a 403 page and no Settings menu item). One
+                labelled field per setting, with help text and a Save button;
+                new global settings are added here later. The green message and
+                the red error show only after saving or on an invalid value. The
+                new value applies immediately to every user. Every change is
+                recorded in the audit log with the old and new value.
+            </div>
+        </main>
+    </body>
+</html>

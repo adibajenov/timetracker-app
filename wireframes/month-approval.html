@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Month approval – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html" class="active">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <nav class="subtabs">
+                <a href="people.html">People</a
+                ><a href="month-approval.html" class="active">Month approval</a>
+            </nav>
+            <div class="page-head"><h1>Month approval</h1></div>
+
+            <form class="filters" action="month-approval.html" method="get">
+                <label class="muted"
+                    >Month
+                    <select name="month" aria-label="Month">
+                        <option>September 2026</option>
+                        <option>August 2026</option>
+                        <option>July 2026</option>
+                    </select>
+                </label>
+            </form>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>Projects</th>
+                        <th class="num">Total</th>
+                        <th>Status</th>
+                        <th>Approved by</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <span class="avatar avatar-sm">JD</span>
+                                <div>Jane Doe</div>
+                            </div>
+                        </td>
+                        <td>Acme Website, Globex Mobile App, Internal</td>
+                        <td class="num">160h 00m</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td><span class="muted">&ndash;</span></td>
+                        <td class="num">
+                            <a href="month-approval-review.html">Review</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <span class="avatar avatar-sm">JS</span>
+                                <div>John Smith</div>
+                            </div>
+                        </td>
+                        <td>Acme Website, Internal</td>
+                        <td class="num">152h 30m</td>
+                        <td><span class="badge badge-open">Open</span></td>
+                        <td><span class="muted">&ndash;</span></td>
+                        <td class="num">
+                            <a href="month-approval-review.html">Review</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <span class="avatar avatar-sm">MG</span>
+                                <div>Maria Garcia</div>
+                            </div>
+                        </td>
+                        <td>Acme Website, Globex Mobile App, Internal</td>
+                        <td class="num">168h 00m</td>
+                        <td>
+                            <span class="badge badge-approved">Approved</span>
+                        </td>
+                        <td>Peter Novak, 2 Oct 2026, 10:12</td>
+                        <td class="num">
+                            <a href="month-approval-review.html">Review</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="who">
+                                <span class="avatar avatar-sm">PN</span>
+                                <div>Peter Novak</div>
+                            </div>
+                        </td>
+                        <td>Globex Mobile App, Internal</td>
+                        <td class="num">160h 00m</td>
+                        <td>
+                            <span class="badge badge-approved">Approved</span>
+                        </td>
+                        <td>
+                            Peter Novak, 1 Oct 2026, 09:05
+                            <span class="badge badge-self">Self-approved</span>
+                        </td>
+                        <td class="num">
+                            <a href="month-approval-review.html">Review</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: only months that have ended can be picked; the
+                current month (October) is not in the list. The month defaults
+                to the previous month. Admins and the Owner see everyone except
+                the Owner, whose own time does not need approval (the Owner is
+                never listed and has no review screen); Managers see people on
+                projects they manage, plus themselves. Approving is not possible
+                from this list: Review opens the review screen, so a month is
+                never approved without being looked at. Users get a 403 page and
+                see their own month status on the Timesheet.
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Audit log – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html" class="active">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <nav class="subtabs">
+                <a href="settings.html">Settings</a
+                ><a href="audit-log.html" class="active">Audit log</a>
+            </nav>
+            <div class="page-head"><h1>Audit log</h1></div>
+
+            <form class="filters" action="audit-log.html" method="get">
+                <label class="muted"
+                    >From <input type="date" name="from"
+                /></label>
+                <label class="muted">To <input type="date" name="to" /></label>
+                <select name="who" aria-label="Who">
+                    <option value="">Anyone</option>
+                    <option>Jane Doe</option>
+                    <option>Peter Novak</option>
+                    <option>Maria Garcia</option>
+                </select>
+                <select name="action" aria-label="Action">
+                    <option value="">All actions</option>
+                    <option>Time entry added</option>
+                    <option>Time entry edited</option>
+                    <option>Time entry deleted</option>
+                    <option>Month approved</option>
+                    <option>Month un-approved</option>
+                    <option>Person added</option>
+                    <option>Project deleted</option>
+                    <option>Settings changed</option>
+                </select>
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search the subject"
+                    aria-label="Search subject"
+                />
+                <button class="btn btn-secondary btn-auto" type="submit">
+                    Filter
+                </button>
+            </form>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>When</th>
+                        <th>Who</th>
+                        <th>Action</th>
+                        <th>Subject</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>16 Oct 2026, 09:12</td>
+                        <td>Jane Doe</td>
+                        <td>Time entry edited</td>
+                        <td>
+                            John Smith, 3 Sep 2026, Acme Website, Development
+                        </td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>15 Oct 2026, 17:40</td>
+                        <td>Peter Novak</td>
+                        <td>Month approved (self-approved)</td>
+                        <td>Peter Novak, September 2026</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>15 Oct 2026, 11:05</td>
+                        <td>Adrian Bajenov</td>
+                        <td>Person added</td>
+                        <td>Maria Garcia</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14 Oct 2026, 16:30</td>
+                        <td>Adrian Bajenov</td>
+                        <td>Project deleted</td>
+                        <td>Initech Migration</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2 Oct 2026, 14:20</td>
+                        <td>Jane Doe</td>
+                        <td>Settings changed</td>
+                        <td>High daily hours warning</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2 Oct 2026, 10:12</td>
+                        <td>Peter Novak</td>
+                        <td>Month approved</td>
+                        <td>Maria Garcia, September 2026</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2 Oct 2026, 09:40</td>
+                        <td>Maria Garcia</td>
+                        <td>Time entry added</td>
+                        <td>
+                            Maria Garcia, 7 Sep 2026, Internal, Legal Holiday
+                        </td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1 Oct 2026, 18:02</td>
+                        <td>Jane Doe</td>
+                        <td>Month un-approved</td>
+                        <td>John Smith, August 2026</td>
+                        <td class="num">
+                            <a href="audit-log-detail.html">Details</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pager">
+                <span>Showing 1&ndash;8 of 214 (50 per page)</span>
+                <span class="links"
+                    ><button
+                        class="btn btn-secondary btn-auto btn-sm"
+                        type="button"
+                        disabled
+                    >
+                        Previous</button
+                    ><button
+                        class="btn btn-secondary btn-auto btn-sm"
+                        type="button"
+                    >
+                        Next
+                    </button></span
+                >
+            </div>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: read-only history, newest first, 50 rows per
+                page; entries cannot be edited or deleted. Available only to the
+                Owner and Admins. Filtering by person shows everything done to
+                or by that person. It records time entries (including Admin
+                edits of someone else's time and previous-month edits), month
+                approvals and un-approvals, and changes to people, assignments,
+                projects, sub-projects, activities and settings, including
+                permanent deletes. The Month approval review screen reads from
+                this log.
+            </div>
+        </main>
+    </body>
+</html>

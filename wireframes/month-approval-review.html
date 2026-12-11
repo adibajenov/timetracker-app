@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Review month – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html" class="active">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page page-wide">
+            <nav class="subtabs">
+                <a href="people.html">People</a
+                ><a href="month-approval.html" class="active">Month approval</a>
+            </nav>
+            <p class="breadcrumb">
+                <a href="month-approval.html">&larr; Month approval</a>
+            </p>
+            <div class="page-head">
+                <h1>John Smith &ndash; September 2026</h1>
+                <span class="badge badge-open">Open</span>
+            </div>
+
+            <div class="summary">
+                <div class="stat">
+                    <div class="label">Month total</div>
+                    <div class="value">152h 30m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Acme Website</div>
+                    <div class="value">98h 30m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Globex Mobile App</div>
+                    <div class="value">34h 00m</div>
+                </div>
+                <div class="stat">
+                    <div class="label">Internal</div>
+                    <div class="value">20h 00m</div>
+                </div>
+            </div>
+
+            <div class="alert alert-error" role="alert" hidden>
+                This month changed, please review again.
+            </div>
+
+            <div class="sticky-actions">
+                <a href="month-approval.html">&larr; Back to list</a>
+                <!-- Own month: the confirmation adds "You are approving your own month". Approved month: Un-approve (Admins and Owner only) replaces Approve. -->
+                <button class="btn btn-auto" type="button">
+                    Approve September 2026
+                </button>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Project / sub-project</th>
+                        <th>Activity</th>
+                        <th class="num">Time</th>
+                        <th>Billing</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tue 1 Sep</td>
+                        <td>Acme Website</td>
+                        <td>Development</td>
+                        <td class="num">8h 00m</td>
+                        <td>Billable</td>
+                        <td>Sprint planning and API work</td>
+                    </tr>
+                    <tr class="day-sub">
+                        <td colspan="3">Subtotal Tue 1 Sep</td>
+                        <td class="num">8h 00m</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td>Wed 2 Sep</td>
+                        <td>Acme Website</td>
+                        <td>Development</td>
+                        <td class="num">6h 00m</td>
+                        <td>Billable</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td>Internal</td>
+                        <td>Communications</td>
+                        <td class="num">2h 00m</td>
+                        <td>Non-billable</td>
+                        <td>Team meeting</td>
+                    </tr>
+                    <tr class="day-sub">
+                        <td colspan="3">Subtotal Wed 2 Sep</td>
+                        <td class="num">8h 00m</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr class="row-warn">
+                        <td>Thu 3 Sep</td>
+                        <td>Globex Mobile App</td>
+                        <td>Design</td>
+                        <td class="num">10h 30m</td>
+                        <td>Billable</td>
+                        <td>Login screen mockups</td>
+                    </tr>
+                    <tr class="day-sub">
+                        <td colspan="3">
+                            Subtotal Thu 3 Sep
+                            <span class="badge badge-warn">Above 9 hours</span>
+                        </td>
+                        <td class="num">10h 30m</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr class="row-gap">
+                        <td>Fri 4 Sep</td>
+                        <td colspan="6">No time logged on a weekday</td>
+                    </tr>
+                    <tr>
+                        <td>Mon 7 Sep</td>
+                        <td>Internal</td>
+                        <td>Legal Holiday</td>
+                        <td class="num">8h 00m</td>
+                        <td>Non-billable</td>
+                        <td>
+                            Labour Day<span class="mark-changed"
+                                >Added after the month ended by Maria Garcia, 2
+                                Oct 2026, 09:40</span
+                            >
+                        </td>
+                    </tr>
+                    <tr class="day-sub">
+                        <td colspan="3">Subtotal Mon 7 Sep</td>
+                        <td class="num">8h 00m</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Month total (excerpt shown)</td>
+                        <td class="num">152h 30m</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="sticky-actions">
+                <a href="month-approval.html">&larr; Back to list</a>
+                <!-- Own month: the confirmation adds "You are approving your own month". Approved month: Un-approve (Admins and Owner only) replaces Approve. -->
+                <button class="btn btn-auto" type="button">
+                    Approve September 2026
+                </button>
+            </div>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: the screen is read-only and lists all of the
+                person's entries for the month (including projects the approver
+                does not manage; see the open question in the plan). Days above
+                the high daily hours limit are highlighted, weekdays with no
+                time are shown in red, and entries added or changed after the
+                month ended are marked with who and when (from the audit log).
+                The sample shows only part of the month. If any entry changed
+                after this screen was opened, Approve fails with 'This month
+                changed, please review again' and the screen reloads. A Manager
+                or Admin can approve their own month; it is then marked
+                'self-approved'. After approving, the screen returns to the
+                list.
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Activity detail – Omni Time Tracker</title>
+        <link rel="stylesheet" href="css/wireframe.css" />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a
+                    href="dashboard.html"
+                    style="color: inherit; text-decoration: none"
+                    >Omni <span>Time Tracker</span></a
+                >
+            </div>
+            <nav class="menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="timesheet.html">Timesheet</a>
+                <a href="people.html">People</a>
+                <a href="report.html">Report</a>
+                <a href="projects.html">Projects</a>
+                <a href="activities.html" class="active">Activities</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+            <details class="user-menu">
+                <summary><span class="avatar">JD</span> Jane Doe</summary>
+                <div class="dropdown">
+                    <a href="my-profile.html">My profile</a>
+                    <form action="login.html" method="post">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            <p class="breadcrumb">
+                <a href="activities.html">&larr; Activities</a>
+            </p>
+            <div class="page-head"><h1>Development</h1></div>
+
+            <section class="card">
+                <h2>Details</h2>
+                <div class="alert alert-success" role="status">
+                    Changes saved.
+                </div>
+                <form action="activity-detail.html" method="post">
+                    <div class="field">
+                        <label for="name">Name</label
+                        ><input
+                            id="name"
+                            name="name"
+                            type="text"
+                            value="Development"
+                            required
+                        />
+                    </div>
+                    <div class="field">
+                        <label for="bill">Default billability</label>
+                        <select id="bill" name="billability">
+                            <option>Billable</option>
+                            <option>Non-billable</option>
+                            <option selected>Configurable</option>
+                        </select>
+                        <p class="hint">
+                            Configurable lets each project choose. A change
+                            applies to new entries only; existing entries keep
+                            the value they were saved with.
+                        </p>
+                    </div>
+                    <div class="field">
+                        <label class="switch"
+                            ><input
+                                type="checkbox"
+                                name="active"
+                                checked
+                            /><span class="track"></span>Active</label
+                        >
+                        <p class="hint">
+                            An inactive activity is hidden from the entry form
+                            and from the list of activities a project can
+                            enable, and accepts no new time. Existing time stays
+                            in history and reports. Reactivating brings it back.
+                        </p>
+                    </div>
+                    <button class="btn btn-auto" type="submit">Save</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>Projects using it</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Billing there</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <a href="project-detail.html">Acme Website</a>
+                            </td>
+                            <td>Billable</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="project-detail.html"
+                                    >Globex Mobile App</a
+                                >
+                            </td>
+                            <td>Billable</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="project-detail.html"
+                                    >Initech Migration</a
+                                >
+                            </td>
+                            <td>Non-billable</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="hint">
+                    3 projects. Activities are enabled per project on Project
+                    detail, never here.
+                </p>
+            </section>
+
+            <section class="card danger-zone">
+                <h2>Deactivate or delete</h2>
+                <p>
+                    Activities are <b>deactivated</b> rather than deleted:
+                    switch Active off above and Save. Delete permanently removes
+                    the activity for good and is offered only when no time has
+                    ever been tracked with it.
+                </p>
+                <div class="form-actions">
+                    <button
+                        class="btn btn-danger btn-auto"
+                        type="button"
+                        disabled
+                    >
+                        Delete permanently
+                    </button>
+                </div>
+                <p class="hint">
+                    Here it is disabled: "Time has been tracked with this
+                    activity, so it can only be deactivated, not removed
+                    permanently." The rule is checked again when confirmed,
+                    after a "This cannot be undone" confirmation.
+                </p>
+            </section>
+
+            <div class="note" style="max-width: none">
+                Wireframe notes: only the Owner and Admins can open this page.
+                Every change is recorded in the audit log.
+            </div>
+        </main>
+    </body>
+</html>
